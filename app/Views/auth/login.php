@@ -8,31 +8,30 @@ $flashType = $flash && isset($flash['type']) && $flash['type'] === 'success'
     : 'error';
 ?>
 
-<section class="page-header compact">
-    <p class="eyebrow">Entrega Parcial 5</p>
-    <h1>Entrar</h1>
-    <p>Use uma conta ativa para acessar os módulos permitidos ao seu perfil.</p>
-</section>
-
-<section class="panel narrow" aria-labelledby="login-heading">
-    <h2 id="login-heading" class="sr-only">Formulário de login</h2>
+<section class="panel auth-panel" aria-labelledby="login-heading">
+    <div class="page-header">
+        <h1 id="login-heading">Entrar</h1>
+        <p>Acesse o sistema com seu e-mail e sua senha.</p>
+    </div>
 
     <?php if ($flash && !empty($flash['message'])): ?>
         <div
             class="alert alert-<?= e($flashType) ?>"
             role="<?= $flashType === 'error' ? 'alert' : 'status' ?>"
+            tabindex="-1"
+            data-focus-feedback
         >
             <?= e($flash['message']) ?>
         </div>
     <?php endif; ?>
 
     <?php if (!empty($formError)): ?>
-        <div class="alert alert-error" role="alert" tabindex="-1">
+        <div class="alert alert-error" role="alert" tabindex="-1" data-focus-feedback>
             <?= e($formError) ?>
         </div>
     <?php endif; ?>
 
-    <form class="form" action="<?= e(url('/login')) ?>" method="post">
+    <form class="form" action="<?= e(url('/login')) ?>" method="post" data-validate>
         <input type="hidden" name="_token" value="<?= e(csrfToken()) ?>">
 
         <div class="form-field">
@@ -42,35 +41,34 @@ $flashType = $flash && isset($flash['type']) && $flash['type'] === 'success'
                 name="email"
                 type="email"
                 value="<?= e($old['email'] ?? '') ?>"
-                autocomplete="email"
+                autocomplete="username"
                 inputmode="email"
                 maxlength="150"
                 required
-                <?php if (isset($errors['email'])): ?>aria-invalid="true" aria-describedby="login-email-error"<?php endif; ?>
+                aria-describedby="login-email-error"
+                <?php if (isset($errors['email'])): ?>aria-invalid="true"<?php endif; ?>
             >
-            <?php if (isset($errors['email'])): ?>
-                <small id="login-email-error" class="form-error"><?= e($errors['email']) ?></small>
-            <?php endif; ?>
+            <small id="login-email-error" class="form-error" data-field-error<?= isset($errors['email']) ? '' : ' hidden' ?>><?= e($errors['email'] ?? '') ?></small>
         </div>
 
         <div class="form-field">
             <label for="senha">Senha</label>
-            <input
-                id="senha"
-                name="senha"
-                type="password"
-                autocomplete="current-password"
-                maxlength="255"
-                required
-                <?php if (isset($errors['senha'])): ?>aria-invalid="true" aria-describedby="senha-error"<?php endif; ?>
-            >
-            <?php if (isset($errors['senha'])): ?>
-                <small id="senha-error" class="form-error"><?= e($errors['senha']) ?></small>
-            <?php endif; ?>
+            <div class="password-field">
+                <input
+                    id="senha"
+                    name="senha"
+                    type="password"
+                    autocomplete="current-password"
+                    maxlength="255"
+                    required
+                    aria-describedby="senha-error"
+                    <?php if (isset($errors['senha'])): ?>aria-invalid="true"<?php endif; ?>
+                >
+                <button type="button" class="button secondary" aria-controls="senha" data-password-toggle hidden>Mostrar senha</button>
+            </div>
+            <small id="senha-error" class="form-error" data-field-error<?= isset($errors['senha']) ? '' : ' hidden' ?>><?= e($errors['senha'] ?? '') ?></small>
         </div>
 
-        <button class="button full" type="submit">Entrar</button>
+        <button class="button" type="submit">Entrar</button>
     </form>
-
-    <p class="feature-note">A senha é comparada com o hash armazenado no banco e nunca é salva na sessão.</p>
 </section>

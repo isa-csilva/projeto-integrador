@@ -1,64 +1,51 @@
 <?php
 $authFlash = isset($authFlash) && is_array($authFlash) ? $authFlash : null;
-$authFlashType = $authFlash && isset($authFlash['type']) && $authFlash['type'] === 'success'
-    ? 'success'
-    : 'error';
-$canManageStudents = !empty($canManageStudents);
-$canManageUsers = !empty($canManageUsers);
+$authFlashType = $authFlash && ($authFlash['type'] ?? '') === 'success' ? 'success' : 'error';
+$otherModules = array(
+    '/professores' => 'Professores',
+    '/turmas' => 'Turmas',
+    '/disciplinas' => 'Disciplinas',
+    '/matriculas' => 'Matrículas'
+);
 ?>
 
-<section class="page-header compact">
-    <p class="eyebrow">Entrega Parcial 5</p>
-    <h1>Dashboard</h1>
-    <p>Acesse os módulos liberados para o perfil da sua conta.</p>
+<section class="page-header">
+    <h1>Painel</h1>
+    <p>Olá, <?= e($usuario['nome'] ?? '') ?>. O que você precisa fazer hoje?</p>
 </section>
 
 <?php if ($authFlash && !empty($authFlash['message'])): ?>
-    <div
-        class="alert alert-<?= e($authFlashType) ?>"
-        role="<?= $authFlashType === 'error' ? 'alert' : 'status' ?>"
-    >
+    <div class="alert alert-<?= e($authFlashType) ?>" role="<?= $authFlashType === 'error' ? 'alert' : 'status' ?>" tabindex="-1" data-focus-feedback>
         <?= e($authFlash['message']) ?>
     </div>
 <?php endif; ?>
 
-<section class="panel" aria-labelledby="modulos-heading">
-    <div class="alert alert-info" role="status">
-        Bem-vindo, <?= e($usuario['nome'] ?? '') ?>.
-        Perfil: <?= e($usuario['perfil_label'] ?? '') ?>.
-    </div>
+<div class="module-grid">
+    <section class="panel module-primary" aria-labelledby="alunos-heading">
+        <h2 id="alunos-heading">Alunos</h2>
+        <p><?= $canManageStudents ? 'Encontre registros, cadastre alunos e atualize seus dados.' : 'Consulte os registros de alunos cadastrados.' ?></p>
+        <div class="form-actions align-start">
+            <a class="button" href="<?= e(url('/alunos')) ?>">Consultar alunos</a>
+            <?php if ($canManageStudents): ?>
+                <a class="button secondary" href="<?= e(url('/alunos/criar')) ?>">Novo aluno</a>
+            <?php endif; ?>
+        </div>
+    </section>
 
-    <div class="section-heading">
-        <h2 id="modulos-heading">Módulos permitidos</h2>
-        <p class="section-description">A autorização também é verificada no servidor ao acessar cada rota.</p>
-    </div>
+    <?php if ($canManageUsers): ?>
+        <section class="panel" aria-labelledby="usuarios-heading">
+            <h2 id="usuarios-heading">Usuários</h2>
+            <p>Gerencie contas e perfis de acesso.</p>
+            <a class="button secondary" href="<?= e(url('/usuarios')) ?>">Ver usuários</a>
+        </section>
+    <?php endif; ?>
+</div>
 
-    <div class="module-grid">
-        <a href="<?= e(url('/alunos')) ?>">
-            <span>Alunos</span>
-            <small><?= $canManageStudents ? 'Cadastro, consulta, edição e exclusão' : 'Consulta dos registros' ?></small>
-        </a>
-        <a href="<?= e(url('/professores')) ?>">
-            <span>Professores</span>
-            <small>Estrutura inicial</small>
-        </a>
-        <a href="<?= e(url('/turmas')) ?>">
-            <span>Turmas</span>
-            <small>Estrutura inicial</small>
-        </a>
-        <a href="<?= e(url('/disciplinas')) ?>">
-            <span>Disciplinas</span>
-            <small>Estrutura inicial</small>
-        </a>
-        <a href="<?= e(url('/matriculas')) ?>">
-            <span>Matrículas</span>
-            <small>Estrutura inicial</small>
-        </a>
-        <?php if ($canManageUsers): ?>
-            <a href="<?= e(url('/usuarios')) ?>">
-                <span>Usuários</span>
-                <small>Contas e perfis de acesso</small>
-            </a>
-        <?php endif; ?>
-    </div>
-</section>
+<details class="panel other-modules">
+    <summary>Módulos em desenvolvimento</summary>
+    <ul>
+        <?php foreach ($otherModules as $path => $label): ?>
+            <li><a href="<?= e(url($path)) ?>"><?= e($label) ?></a></li>
+        <?php endforeach; ?>
+    </ul>
+</details>

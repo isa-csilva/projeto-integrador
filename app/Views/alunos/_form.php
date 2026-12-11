@@ -6,19 +6,18 @@ $formAction = isset($formAction) ? $formAction : url('/alunos');
 $formHeading = isset($formHeading) ? $formHeading : 'Formulário de aluno';
 $submitLabel = isset($submitLabel) ? $submitLabel : 'Salvar';
 $cancelUrl = isset($cancelUrl) ? $cancelUrl : url('/alunos');
-$formNote = isset($formNote) ? $formNote : null;
 ?>
 
 <section class="panel" aria-labelledby="form-heading">
     <h2 id="form-heading" class="sr-only"><?= e($formHeading) ?></h2>
 
     <?php if (!empty($formError)): ?>
-        <div class="alert alert-error" role="alert" tabindex="-1">
+        <div class="alert alert-error" role="alert" tabindex="-1" data-focus-feedback>
             <?= e($formError) ?>
         </div>
     <?php endif; ?>
 
-    <form class="form grid" action="<?= e($formAction) ?>" method="post">
+    <form class="form grid" action="<?= e($formAction) ?>" method="post" data-validate>
         <input type="hidden" name="_token" value="<?= e(csrfToken()) ?>">
 
         <div class="form-field">
@@ -31,11 +30,10 @@ $formNote = isset($formNote) ? $formNote : null;
                 autocomplete="name"
                 maxlength="120"
                 required
-                <?php if (isset($errors['nome'])): ?>aria-invalid="true" aria-describedby="nome-error"<?php endif; ?>
+                aria-describedby="nome-error"
+                <?php if (isset($errors['nome'])): ?>aria-invalid="true"<?php endif; ?>
             >
-            <?php if (isset($errors['nome'])): ?>
-                <small id="nome-error" class="form-error"><?= e($errors['nome']) ?></small>
-            <?php endif; ?>
+            <small id="nome-error" class="form-error" data-field-error<?= isset($errors['nome']) ? '' : ' hidden' ?>><?= e($errors['nome'] ?? '') ?></small>
         </div>
 
         <div class="form-field">
@@ -49,11 +47,10 @@ $formNote = isset($formNote) ? $formNote : null;
                 inputmode="email"
                 maxlength="150"
                 required
-                <?php if (isset($errors['email'])): ?>aria-invalid="true" aria-describedby="email-error"<?php endif; ?>
+                aria-describedby="email-error"
+                <?php if (isset($errors['email'])): ?>aria-invalid="true"<?php endif; ?>
             >
-            <?php if (isset($errors['email'])): ?>
-                <small id="email-error" class="form-error"><?= e($errors['email']) ?></small>
-            <?php endif; ?>
+            <small id="email-error" class="form-error" data-field-error<?= isset($errors['email']) ? '' : ' hidden' ?>><?= e($errors['email'] ?? '') ?></small>
         </div>
 
         <div class="form-field">
@@ -66,11 +63,10 @@ $formNote = isset($formNote) ? $formNote : null;
                 autocomplete="off"
                 maxlength="30"
                 required
-                <?php if (isset($errors['matricula'])): ?>aria-invalid="true" aria-describedby="matricula-error"<?php endif; ?>
+                aria-describedby="matricula-error"
+                <?php if (isset($errors['matricula'])): ?>aria-invalid="true"<?php endif; ?>
             >
-            <?php if (isset($errors['matricula'])): ?>
-                <small id="matricula-error" class="form-error"><?= e($errors['matricula']) ?></small>
-            <?php endif; ?>
+            <small id="matricula-error" class="form-error" data-field-error<?= isset($errors['matricula']) ? '' : ' hidden' ?>><?= e($errors['matricula'] ?? '') ?></small>
         </div>
 
         <div class="form-field">
@@ -83,11 +79,10 @@ $formNote = isset($formNote) ? $formNote : null;
                 autocomplete="off"
                 maxlength="50"
                 required
-                <?php if (isset($errors['turma'])): ?>aria-invalid="true" aria-describedby="turma-error"<?php endif; ?>
+                aria-describedby="turma-error"
+                <?php if (isset($errors['turma'])): ?>aria-invalid="true"<?php endif; ?>
             >
-            <?php if (isset($errors['turma'])): ?>
-                <small id="turma-error" class="form-error"><?= e($errors['turma']) ?></small>
-            <?php endif; ?>
+            <small id="turma-error" class="form-error" data-field-error<?= isset($errors['turma']) ? '' : ' hidden' ?>><?= e($errors['turma'] ?? '') ?></small>
         </div>
 
         <div class="form-actions full-row">
@@ -95,8 +90,4 @@ $formNote = isset($formNote) ? $formNote : null;
             <button class="button" type="submit"><?= e($submitLabel) ?></button>
         </div>
     </form>
-
-    <?php if (!empty($formNote)): ?>
-        <p class="feature-note"><?= e($formNote) ?></p>
-    <?php endif; ?>
 </section>

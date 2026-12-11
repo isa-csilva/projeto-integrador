@@ -5,61 +5,54 @@ $flashType = $flash && isset($flash['type']) && $flash['type'] === 'error' ? 'er
 $loadError = isset($loadError) ? $loadError : null;
 ?>
 
-<section class="page-header compact">
-    <p class="eyebrow">Entrega Parcial 5</p>
-    <h1>Usuários e perfis</h1>
-    <p>Gerencie as contas que podem acessar o sistema. Somente administradores visualizam este módulo.</p>
+<section class="page-header page-header-actions">
+    <div>
+        <h1>Usuários</h1>
+        <p>Consulte as contas e seus perfis de acesso.</p>
+    </div>
+    <a class="button" href="<?= e(url('/usuarios/criar')) ?>">Novo usuário</a>
 </section>
 
 <?php if ($flash && !empty($flash['message'])): ?>
     <div
         class="alert alert-<?= e($flashType) ?>"
         role="<?= $flashType === 'error' ? 'alert' : 'status' ?>"
+        tabindex="-1"
+        data-focus-feedback
     >
         <?= e($flash['message']) ?>
     </div>
 <?php endif; ?>
 
 <section class="panel" aria-labelledby="usuarios-heading">
-    <div class="panel-header">
-        <div>
-            <h2 id="usuarios-heading">Contas cadastradas</h2>
-            <p class="section-description">Os hashes de senha nunca são exibidos nem enviados para a interface.</p>
-        </div>
-        <a class="button" href="<?= e(url('/usuarios/criar')) ?>">Novo usuário</a>
-    </div>
+    <h2 id="usuarios-heading">Contas cadastradas</h2>
 
     <?php if (!empty($loadError)): ?>
-        <div class="alert alert-error" role="alert"><?= e($loadError) ?></div>
+        <p class="alert alert-error" role="alert">
+            Não foi possível carregar os usuários. <a href="<?= e(url('/usuarios')) ?>">Tentar novamente</a>
+        </p>
+    <?php elseif (empty($usuarios)): ?>
+        <p class="empty-state">Nenhum usuário cadastrado.</p>
     <?php else: ?>
-        <div class="table-wrap" tabindex="0" aria-label="Tabela de usuários cadastrados">
-            <table>
-                <caption class="sr-only">Lista de usuários e seus perfis</caption>
-                <thead>
-                    <tr>
-                        <th scope="col">Nome</th>
-                        <th scope="col">E-mail</th>
-                        <th scope="col">Perfil</th>
-                        <th scope="col">Status</th>
+        <table role="table" aria-labelledby="usuarios-heading">
+            <thead role="rowgroup">
+                <tr role="row">
+                    <th role="columnheader" scope="col">Nome</th>
+                    <th role="columnheader" scope="col">E-mail</th>
+                    <th role="columnheader" scope="col">Perfil</th>
+                    <th role="columnheader" scope="col">Status</th>
+                </tr>
+            </thead>
+            <tbody role="rowgroup">
+                <?php foreach ($usuarios as $usuario): ?>
+                    <tr role="row">
+                        <td role="cell" class="record-name"><span class="cell-label" aria-hidden="true">Nome</span><strong><?= e($usuario['nome'] ?? '') ?></strong></td>
+                        <td role="cell"><span class="cell-label" aria-hidden="true">E-mail</span><span><?= e($usuario['email'] ?? '') ?></span></td>
+                        <td role="cell"><span class="cell-label" aria-hidden="true">Perfil</span><span><?= e($usuario['perfil_label'] ?? '') ?></span></td>
+                        <td role="cell"><span class="cell-label" aria-hidden="true">Status</span><span><?= e($usuario['status_label'] ?? '') ?></span></td>
                     </tr>
-                </thead>
-                <tbody>
-                    <?php if (empty($usuarios)): ?>
-                        <tr>
-                            <td class="empty-state" colspan="4">Nenhum usuário cadastrado.</td>
-                        </tr>
-                    <?php else: ?>
-                        <?php foreach ($usuarios as $usuario): ?>
-                            <tr>
-                                <td data-label="Nome"><?= e($usuario['nome'] ?? '') ?></td>
-                                <td data-label="E-mail"><?= e($usuario['email'] ?? '') ?></td>
-                                <td data-label="Perfil"><?= e($usuario['perfil_label'] ?? '') ?></td>
-                                <td data-label="Status"><?= e($usuario['status_label'] ?? '') ?></td>
-                            </tr>
-                        <?php endforeach; ?>
-                    <?php endif; ?>
-                </tbody>
-            </table>
-        </div>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
     <?php endif; ?>
 </section>

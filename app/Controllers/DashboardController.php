@@ -6,12 +6,8 @@ class DashboardController extends Controller
     {
         $usuario = Auth::user();
 
-        if ($usuario !== null) {
-            $usuario['perfil_label'] = Auth::profileLabel($usuario['perfil']);
-        }
-
         $this->view('dashboard.index', array(
-            'title' => 'Dashboard',
+            'title' => 'Painel',
             'usuario' => $usuario,
             'authFlash' => Auth::pullFlash(),
             'canManageStudents' => Auth::hasAnyProfile(array(
