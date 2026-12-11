@@ -1,12 +1,10 @@
-<section class="page-header compact">
-    <p class="eyebrow">Estrutura inicial</p>
+<section class="page-header">
+    <a class="back-link" href="<?= e(url('/dashboard')) ?>">← Voltar ao painel</a>
     <h1><?= e($title) ?></h1>
-    <p>A rota e a página inicial deste módulo fazem parte da Entrega Parcial 2.</p>
+    <p>Este módulo está em desenvolvimento.</p>
 </section>
 
-<section class="panel">
-    <div class="alert alert-info">
-        As operações de cadastro e gerenciamento deste módulo serão desenvolvidas em uma etapa futura.
-    </div>
-    <a class="button secondary" href="<?= e(url('/dashboard')) ?>">Voltar ao dashboard</a>
+<section class="panel panel-narrow" aria-labelledby="module-heading">
+    <h2 id="module-heading">Funcionalidades previstas</h2>
+    <p><?= e($description) ?></p>
 </section>

@@ -26,6 +26,8 @@
 ---
 ## 📌 Índice
 
+- [Web 3 — Marco 1 de Planejamento e Interface Responsiva](docs/marco-1/README.md)
+
 - [👥 Integrantes](#-integrantes)
 - [1️⃣ Visão Geral da Solução](#1️⃣-visão-geral-da-solução)
   - [Situação das entregas](#situação-das-entregas)

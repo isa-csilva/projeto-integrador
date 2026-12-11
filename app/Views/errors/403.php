@@ -4,4 +4,4 @@
     <p>Seu perfil não possui permissão para acessar esta página.</p>
 </section>
 
-<a class="button" href="<?= e(url('/dashboard')) ?>">Voltar ao dashboard</a>
+<a class="button" href="<?= e(url('/dashboard')) ?>">Voltar ao painel</a>

@@ -1,0 +1,28 @@
+# Avaliação heurística — Sistema de Gestão Escolar
+
+## Escopo e método
+
+A inspeção examinou os templates HTML/PHP, o CSS, o JavaScript e as rotas da [versão de Web 2 identificada pelo commit ac4e898](https://github.com/isa-csilva/projeto-integrador/tree/ac4e898). As tarefas de referência foram entrar no sistema, localizar um aluno, cadastrar, editar, cancelar ou confirmar a exclusão e administrar contas. A tabela registra evidências da inspeção por código. O comportamento após a implementação foi avaliado em [Acessibilidade](acessibilidade.md).
+
+A escala adotada vai de 0, sem problema no cenário inspecionado, a 4, impedimento crítico. A gravidade 1 indica ajuste visual ou de texto, 2 indica atrito que aumenta o esforço, e 3 indica dificuldade importante para concluir ou recuperar uma tarefa. A classificação dá mais peso aos problemas que se repetem no fluxo da secretaria e aos que dificultam a correção. [Método de avaliação heurística do Nielsen Norman Group](https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/)
+
+## Resultados
+
+| Nº | Heurística de Nielsen | Evidência na versão de Web 2 | Gravidade | Evolução no Marco 1 |
+| --- | --- | --- | --- | --- |
+| 1 | Visibilidade do estado do sistema | A [listagem](https://github.com/isa-csilva/projeto-integrador/blob/ac4e898/app/Views/alunos/index.php) já exibia sucesso ou falha após operações. Faltava uma contagem para orientar a localização de registros. | 2 | M1-04 adiciona contagem inicial e atualizada. M1-05 posiciona o foco no retorno após uma operação. |
+| 2 | Correspondência com o mundo real | A [página inicial](https://github.com/isa-csilva/projeto-integrador/blob/ac4e898/app/Views/home/index.php) apresentava URLs, entregas parciais e termos como MVC e CRUD. Quem chegava para trabalhar precisava interpretar esses termos para escolher uma ação. | 2 | M1-02 adota rótulos de tarefa como **Painel**, **Consultar alunos** e **Novo aluno**. |
+| 3 | Controle e liberdade | A [exclusão](https://github.com/isa-csilva/projeto-integrador/blob/ac4e898/app/Views/alunos/delete.php) já identificava o aluno, oferecia **Cancelar** e executava a remoção mediante confirmação. | 0 | M1-06 mantém a confirmação com os dados do registro e ações distintas de cancelamento e exclusão. |
+| 4 | Consistência e padrões | A [navegação principal](https://github.com/isa-csilva/projeto-integrador/blob/ac4e898/app/Views/layouts/main.php) dava o mesmo destaque a Alunos e a módulos com páginas iniciais. O próprio [painel](https://github.com/isa-csilva/projeto-integrador/blob/ac4e898/app/Views/dashboard/index.php) identificava alguns como «Estrutura inicial». | 2 | M1-02 destaca as tarefas disponíveis e apresenta os demais módulos sob **Módulos em desenvolvimento**. |
+| 5 | Prevenção de erros | Os [campos de aluno](https://github.com/isa-csilva/projeto-integrador/blob/ac4e898/app/Views/alunos/_form.php) contavam com preenchimento obrigatório, tipo de e-mail e limites. Um nome composto apenas por espaços dependia do envio para ser recusado pelo PHP. | 2 | M1-05 identifica campos de texto preenchidos só com espaços antes de enviar e explica a regra de unicidade na tela. |
+| 6 | Reconhecimento em vez de memorização | A [listagem](https://github.com/isa-csilva/projeto-integrador/blob/ac4e898/app/Views/alunos/index.php) mostrava todos os alunos e dependia da leitura da tabela para localizar um registro. O caminho se torna mais trabalhoso com listas longas. | 3 | M1-04 permite buscar pelas três referências já conhecidas na rotina escolar. |
+| 7 | Flexibilidade e eficiência | Em telas pequenas, o [CSS da navegação](https://github.com/isa-csilva/projeto-integrador/blob/ac4e898/public/css/style.css) usava rolagem horizontal. A consulta e o cadastro também dependiam de caminhos em telas diferentes. | 2 | M1-02 e M1-07 oferecem atalhos de consulta e cadastro no Painel e reorganizam a navegação em telas estreitas. |
+| 8 | Design estético e minimalista | A [área de login](https://github.com/isa-csilva/projeto-integrador/blob/ac4e898/app/Views/auth/login.php) mencionava a entrega parcial e a comparação do hash da senha, informações sem ação para quem só precisa entrar. | 1 | M1-02 reduz o texto ao necessário para iniciar a sessão. |
+| 9 | Reconhecimento, diagnóstico e recuperação de erros | O [login](https://github.com/isa-csilva/projeto-integrador/blob/ac4e898/app/Views/auth/login.php) já apresentava os erros vindos do servidor por campo. O [JavaScript](https://github.com/isa-csilva/projeto-integrador/blob/ac4e898/public/js/app.js) apenas posicionava o foco após carregar a página. | 2 | M1-05 mostra o erro de formato ou preenchimento ao lado do campo antes do envio e mantém os erros que dependem do servidor. |
+| 10 | Ajuda e documentação | O [cadastro de usuário](https://github.com/isa-csilva/projeto-integrador/blob/ac4e898/app/Views/usuarios/create.php) explicava os perfis depois dos botões do formulário. A orientação ficava distante da seleção que ela apoiava. | 1 | M1-05 associa a explicação ao seletor de perfil, logo abaixo do campo. |
+
+As expressões da tabela resumem os princípios de Jakob Nielsen. [Dez heurísticas de usabilidade](https://www.nngroup.com/articles/ten-usability-heuristics/)
+
+## Prioridades e validação
+
+A busca por nome, matrícula ou turma recebeu prioridade pela frequência esperada da consulta. Em seguida, vieram os atalhos de navegação, o retorno dos formulários e a apresentação dos registros no celular. Essas prioridades são hipóteses de trabalho. O [roteiro de validação com usuários](backlog-e-quadro.md#validação-com-usuários) prevê confirmar quais atrasos e erros aparecem no uso real.

@@ -2,13 +2,13 @@
 $alunoId = isset($aluno['id']) ? (int) $aluno['id'] : 0;
 ?>
 
-<section class="page-header compact">
-    <p class="eyebrow">Entrega Parcial 4</p>
+<section class="page-header">
+    <a class="back-link" href="<?= e(url('/alunos')) ?>">← Voltar para alunos</a>
     <h1>Excluir aluno</h1>
     <p>Confira o registro antes de confirmar a exclusão.</p>
 </section>
 
-<section class="panel narrow" aria-labelledby="delete-heading">
+<section class="panel panel-narrow" aria-labelledby="delete-heading">
     <h2 id="delete-heading">Confirmar exclusão</h2>
     <p class="alert alert-error">
         Esta ação é permanente e não poderá ser desfeita.
