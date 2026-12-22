@@ -1,293 +1,181 @@
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&amp;color=0f766e&amp;height=120&amp;section=header" alt="Cabeçalho decorativo"/>
-
-<h1 align="center">
-  🏫
-  <br/>
-  Sistema de Gestão Escolar
-</h1>
+<h1 align="center">Gestão de salas em instituições de ensino</h1>
 
 <p align="center">
-  Aplicação web acadêmica para gerenciar cadastros escolares com CRUD completo,
-  desenvolvida em PHP com arquitetura MVC e persistência MySQL via PDO.
+  <strong>UNIVASF · Projeto e Implementação de Sistemas para Web 3</strong><br>
+  Análise e Desenvolvimento de Sistemas Web · Juazeiro, BA
 </p>
 
 <p align="center">
-  <img alt="PHP" src="https://img.shields.io/badge/PHP-7.4%2B-777BB4?logo=php&amp;logoColor=white"/>
-  <img alt="MVC" src="https://img.shields.io/badge/arquitetura-MVC-0f766e"/>
-  <img alt="MySQL" src="https://img.shields.io/badge/MySQL-banco%20de%20dados-4479A1?logo=mysql&amp;logoColor=white"/>
-  <img alt="PDO" src="https://img.shields.io/badge/PDO-prepared%20statements-334155"/>
-  <img alt="XAMPP" src="https://img.shields.io/badge/XAMPP-ambiente%20local-FB7A24?logo=xampp&amp;logoColor=white"/>
-  <img alt="Licença MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-22c55e"/>
-  <img alt="Parcial 2" src="https://img.shields.io/badge/Parcial%202-conclu%C3%ADda-2ea44f"/>
-  <img alt="Parcial 3" src="https://img.shields.io/badge/Parcial%203-implementada-2ea44f"/>
-  <img alt="Parcial 4" src="https://img.shields.io/badge/Parcial%204-conclu%C3%ADda-2ea44f"/>
+  <a href="https://github.com/users/ferreiramateusalencar/projects/12"><strong>Project #12</strong></a> ·
+  <a href="https://github.com/users/ferreiramateusalencar/projects/12/views/1">Backlog</a> ·
+  <a href="https://github.com/users/ferreiramateusalencar/projects/12/views/2">Kanban</a> ·
+  <a href="https://www.figma.com/proto/GCHUdZntOKqZLqD1Gyp8GT/Gest%C3%A3o-Escolar---Projeto-e-Implementa%C3%A7%C3%A3o-de-Sistemas-para-Web-III?node-id=2-3&amp;t=58MoRuvVINum1EK0-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=2%3A2&amp;starting-point-node-id=2%3A3&amp;show-proto-sidebar=1">Protótipo no Figma</a> ·
+  <a href="#executar-localmente">Executar localmente</a>
 </p>
 
----
-## 📌 Índice
+<p align="center">
+  <img alt="HTML5" src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&amp;logoColor=white">
+  <img alt="CSS" src="https://img.shields.io/badge/CSS-1572B6?logo=css&amp;logoColor=white">
+  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&amp;logoColor=black">
+  <img alt="PHP" src="https://img.shields.io/badge/PHP-777BB4?logo=php&amp;logoColor=white">
+  <img alt="MySQL com PDO" src="https://img.shields.io/badge/MySQL-PDO-0F766E?logo=mysql&amp;logoColor=white">
+  <a href="LICENSE"><img alt="Licença MIT" src="https://img.shields.io/badge/Licen%C3%A7a-MIT-334155"></a>
+</p>
 
-- [Web 3 — Marco 1 de Planejamento e Interface Responsiva](docs/marco-1/README.md)
-
-- [👥 Integrantes](#-integrantes)
-- [1️⃣ Visão Geral da Solução](#1️⃣-visão-geral-da-solução)
-  - [Situação das entregas](#situação-das-entregas)
-- [2️⃣ Arquitetura MVC](#2️⃣-arquitetura-mvc)
-  - [Fluxo principal](#fluxo-principal)
-  - [Responsabilidades](#responsabilidades)
-  - [Alinhamento prioritário com as Aulas 02 a 07](#alinhamento-prioritário-com-as-aulas-02-a-07)
-  - [Relação com as demais aulas da disciplina](#relação-com-as-demais-aulas-da-disciplina)
-- [3️⃣ Gerenciamento de Alunos](#3️⃣-gerenciamento-de-alunos)
-  - [Campos persistidos](#campos-persistidos)
-  - [Fluxo do cadastro](#fluxo-do-cadastro)
-  - [Fluxo da edição](#fluxo-da-edição)
-  - [Fluxo da exclusão](#fluxo-da-exclusão)
-- [4️⃣ Rotas Disponíveis](#4️⃣-rotas-disponíveis)
-- [5️⃣ Banco de Dados e PDO](#5️⃣-banco-de-dados-e-pdo)
-  - [Configuração da conexão](#configuração-da-conexão)
-- [6️⃣ Resultados e Validações](#6️⃣-resultados-e-validações)
-  - [Tratamentos implementados](#tratamentos-implementados)
-- [7️⃣ Como Executar com XAMPP](#7️⃣-como-executar-com-xampp)
-  - [Pré-requisitos](#pré-requisitos)
-  - [Instalação](#instalação)
-  - [Primeiro administrador e perfis](#primeiro-administrador-e-perfis)
-  - [Demonstração do CRUD completo](#demonstração-do-crud-completo)
-- [☁️ Hospedagem no InfinityFree](#️-hospedagem-no-infinityfree)
-- [8️⃣ Estrutura do Projeto](#8️⃣-estrutura-do-projeto)
-- [9️⃣ Decisões Técnicas e Limitações](#9️⃣-decisões-técnicas-e-limitações)
-  - [Decisões técnicas](#decisões-técnicas)
-  - [Limitações atuais](#limitações-atuais)
-  - [Próximas etapas](#próximas-etapas)
-- [🔐 Segurança](#-segurança)
-- [🤝 Contribuição e Comunidade](#-contribuição-e-comunidade)
-- [🔗 Repositório](#-repositório)
-
----
----
-## 👥 Integrantes
-
-<table align="center">
-  <tr>
-    <td align="center" width="33%">
-      <a href="https://github.com/ferreiramateusalencar">
-        <img src="https://avatars.githubusercontent.com/u/86336670?v=4" width="110px" alt="Mateus A. Ferreira"/>
-      </a>
-      <br/>
-      <strong>Mateus A. Ferreira</strong>
-      <br/>
-      <a href="https://github.com/ferreiramateusalencar">@ferreiramateusalencar</a>
-    </td>
-    <td align="center" width="33%">
-      <a href="https://github.com/isa-csilva">
-        <img src="https://github.com/isa-csilva.png?size=160" width="110px" alt="Isabelly Costa"/>
-      </a>
-      <br/>
-      <strong>Isabelly Costa</strong>
-      <br/>
-      <a href="https://github.com/isa-csilva">@isa-csilva</a>
-    </td>
-    <td align="center" width="33%">
-      <a href="https://github.com/barbaracristinavieiradasilva-cpu">
-        <img src="https://github.com/barbaracristinavieiradasilva-cpu.png?size=160" width="110px" alt="Bárbara Silva"/>
-      </a>
-      <br/>
-      <strong>Bárbara Silva</strong>
-      <br/>
-      <a href="https://github.com/barbaracristinavieiradasilva-cpu">@barbaracristinavieiradasilva-cpu</a>
-    </td>
-  </tr>
-</table>
-
-| Campo | Informação |
-| --- | --- |
-| Projeto | Sistema de Gestão Escolar |
-| Disciplina | Projeto e Implementação de Sistemas para Web II |
-| Arquitetura | MVC sem framework |
-| Entidade principal | Alunos |
-| Banco de dados | MySQL |
-| Licença | [MIT](LICENSE) |
-| Repositório | [isa-csilva/projeto-integrador](https://github.com/isa-csilva/projeto-integrador) |
-| Branch principal | <code>master</code> |
-
----
-
-## 1️⃣ Visão Geral da Solução
-
-O Sistema de Gestão Escolar foi planejado para centralizar informações
-acadêmicas e administrativas de pequenas e médias instituições de ensino.
-Nesta etapa, a aplicação entrega a base arquitetural e o gerenciamento completo
-de alunos, com cadastro, consulta, edição e exclusão.
-
-A solução implementa:
-
-- front controller e roteamento por método HTTP;
-- separação entre controllers, models e views;
-- cadastro de alunos persistido no MySQL;
-- listagem ordenada dos alunos cadastrados;
-- edição dos dados de alunos existentes;
-- exclusão mediante uma tela explícita de confirmação;
-- validação dos campos obrigatórios e do formato de e-mail;
-- detecção de e-mail e matrícula duplicados;
-- mensagens flash e fluxo Post/Redirect/Get;
-- proteção CSRF nas operações de escrita do módulo de alunos;
-- autenticação persistente com hash de senha e perfis de acesso;
-- cadastro e listagem de usuários por administradores;
-- logout por POST com CSRF e expiração da sessão por inatividade;
-- deploy no InfinityFree com PHP, MySQL do provedor e pacote para upload;
-- páginas de erro 403, 404, 405 e 500;
-- interface responsiva em português brasileiro; e
-- suporte à instalação em uma subpasta do <code>htdocs</code>.
-
-### Situação das entregas
-
-| Entrega | Situação | Escopo |
-| --- | --- | --- |
-| Parcial 2 — Estrutura MVC e Rotas | ✅ Concluída | MVC, controllers, views, front controller, rotas e páginas de erro |
-| Parcial 3 — CRUD Inicial | ✅ Implementada | PDO, schema MySQL e operações Create e Read de alunos |
-| Parcial 4 — CRUD Completo | ✅ Concluída | Create, Read, Update e Delete de alunos, com validações e mensagens |
-| Parcial 5 — Autenticação e autorização | ✅ Implementada | Login persistente, perfis, sessão, logout com CSRF e cadastro de usuários |
+**A Sala 12 está livre às 10h?** Para responder, a secretaria precisa saber quando termina a aula atual e se outra turma já reservou o horário seguinte. O projeto propõe reunir a grade letiva e as reservas avulsas no mesmo painel para evitar conflitos.
 
 > [!NOTE]
-> A entidade principal **Aluno** possui CRUD completo. Upload de arquivos e os
-> CRUDs dos demais módulos permanecem como funcionalidades futuras.
+> **O que já funciona na branch `master`**
+>
+> A versão disponível permite entrar no sistema, gerenciar alunos e administrar contas. A equipe está adaptando essa base para a gestão de salas. O painel de ocupação, as reservas e a programação recorrente estão no [planejamento](https://github.com/users/ferreiramateusalencar/projects/12/views/2).
 
----
+## Entrega Parcial 1 — Planejamento e Interface Responsiva
 
-## 2️⃣ Arquitetura MVC
+| Material | Onde consultar | Escopo |
+| --- | --- | --- |
+| Planejamento | [GitHub Project #12](https://github.com/users/ferreiramateusalencar/projects/12) · [Backlog](https://github.com/users/ferreiramateusalencar/projects/12/views/1) · [Kanban](https://github.com/users/ferreiramateusalencar/projects/12/views/2) | 19 histórias de usuário, com 57 critérios de aceite, prioridades e dependências. |
+| Protótipo | [Abrir apresentação no Figma](https://www.figma.com/proto/GCHUdZntOKqZLqD1Gyp8GT/Gest%C3%A3o-Escolar---Projeto-e-Implementa%C3%A7%C3%A3o-de-Sistemas-para-Web-III?node-id=2-3&t=58MoRuvVINum1EK0-1&scaling=min-zoom&content-scaling=fixed&page-id=2%3A2&starting-point-node-id=2%3A3&show-proto-sidebar=1) · [Arquivo de design](https://www.figma.com/design/GCHUdZntOKqZLqD1Gyp8GT/Untitled?node-id=2-3) | Protótipo compartilhado pela equipe. A revisão do fluxo de reserva corresponde ao cartão GS-03. |
+| Avaliação heurística | [Inspeção da versão de Web II](docs/marco-1/avaliacao-heuristica.md) | As dez heurísticas de Nielsen aplicadas ao sistema escolar que serviu de base para o projeto. |
+| Interface implementada | [Telas em PHP e HTML](app/Views) · [CSS](public/css/style.css) · [JavaScript](public/js/app.js) | Login, painel por perfil, busca de alunos e formulários responsivos. |
+| Acessibilidade | [Critérios, medições e capturas](docs/marco-1/acessibilidade.md) | Evidências de contraste, navegação por teclado, foco, mensagens e adaptação das telas existentes. |
 
-O Apache encaminha as requisições não físicas para
-<code>public/index.php</code>. O front controller inicializa a aplicação,
-carrega as rotas centralizadas em <code>routes/web.php</code> e solicita ao
-<code>Router</code> o despacho conforme o caminho e o método HTTP.
+O [Marco 1 original](docs/marco-1/README.md) registra o trabalho com o módulo de alunos. Para acompanhar a gestão de salas, consulte os cartões **GS-01 a GS-19** no [Project #12](https://github.com/users/ferreiramateusalencar/projects/12).
 
-### Fluxo principal
+## Da gestão escolar à gestão de salas
 
-~~~text
-Navegador
-    │ requisição HTTP
-    ▼
-public/index.php (Front Controller)
-    │ carrega as definições
-    ▼
-routes/web.php
-    │ registra as rotas
-    ▼
-Router
-    │ seleciona controller e ação
-    ▼
-AlunoController
-    ├── coordena validação, mensagens e redirecionamentos
-    ├── chama o model Aluno ──► normalização, validação e persistência
-    │                              │
-    │                              ▼
-    │                          Database ──► MySQL
-    └── envia dados prontos para a View
-                                │
-                                ▼
-                         HTML responsivo
+Em Web II, a equipe desenvolveu o cadastro de alunos. Em Web 3, o trio decidiu concentrar o projeto na ocupação dos espaços de escolas de ensino médio, cursos técnicos e instituições de ensino superior. A nova agenda deverá reunir salas de aula, salas de estudo, salas de reunião e auditórios. Cada instituição terá seus próprios usuários, categorias de espaço e horários.
+
+| Perfil previsto | Ações na agenda |
+| --- | --- |
+| Secretaria | Consultar a ocupação por data, turno, categoria e sala. Registrar reservas avulsas e orientar a troca de turma. |
+| Coordenação de curso | Programar aulas recorrentes do semestre, com turma, docente, sala, dias e horários. Conferir conflitos antes de confirmar a série. |
+| Diretoria | Definir o calendário anual, administrar permissões e acompanhar a utilização dos espaços. |
+| Estudante autorizado | Reservar em nome próprio os espaços liberados pela instituição enquanto a autorização estiver ativa. |
+
+### Como a agenda deverá tratar conflitos
+
+O painel mostrará a atividade em curso e a próxima, com turma, docente, início e término. O exemplo abaixo considera a Sala 12 ocupada das 8h às 10h, sem outro compromisso no período.
+
+| Solicitação | Resultado esperado |
+| --- | --- |
+| Das 9h às 11h | Informar o conflito de 9h a 10h e preservar os dados para correção. |
+| Das 10h às 11h | Permitir a reserva se o perfil estiver autorizado. Uma atividade pode começar quando a anterior termina. |
+| Duas solicitações simultâneas das 10h às 11h | Confirmar apenas uma no servidor e oferecer uma nova consulta à outra pessoa. |
+
+A consulta deve distinguir uma sala livre de uma falha ao carregar a agenda. Em uma programação semestral ou anual, o sistema deverá indicar quais datas precisam de correção antes de confirmar o conjunto de aulas.
+
+### Etapas do backlog
+
+| Etapa | Cartões | Objetivo |
+| --- | --- | --- |
+| 1 · Planejamento e interface | GS-01 a GS-07 | Registrar a mudança de escopo, avaliar a base, revisar o Figma, simular uma reserva e testar a interface responsiva. |
+| 2 · Integração com PHP e MySQL | GS-08 a GS-16 | Implementar instituições, permissões, espaços, calendário, validação de conflitos, reservas e painel de ocupação. |
+| 3 · Validação e publicação | GS-17 a GS-19 | Observar as jornadas com usuários, avaliar indicadores de ocupação e executar testes de regressão antes de publicar. |
+
+**P0** identifica o essencial para a etapa. **P1** indica alta prioridade. **P2** sinaliza uma melhoria condicionada ao tempo disponível. A situação de cada história fica no [Kanban](https://github.com/users/ferreiramateusalencar/projects/12/views/2).
+
+## Interface disponível hoje
+
+O administrador e a secretaria podem cadastrar, pesquisar, editar e excluir alunos. O perfil Consulta pode pesquisar e visualizar os registros. A administração também pode criar e listar contas. Os módulos de professores, turmas, disciplinas e matrículas têm apenas a estrutura inicial.
+
+A busca combina nome, matrícula ou turma, ignora acentos e atualiza a contagem de resultados. O formulário preserva os valores preenchidos, indica erros junto aos campos e direciona o foco ao primeiro campo inválido.
+
+<details>
+<summary>Ver a listagem de alunos e as mensagens de validação</summary>
+
+![Listagem de alunos com busca e ações de edição e exclusão em uma tela de computador](docs/marco-1/evidencias/alunos-desktop.png)
+
+<p align="center">
+  <img width="31%" src="docs/marco-1/evidencias/alunos-mobile.png" alt="Consulta de alunos em cartões em uma tela de 390 pixels">
+  <img width="31%" src="docs/marco-1/evidencias/cadastro-mobile-erros.png" alt="Cadastro de aluno com erros explicados ao lado dos campos em uma tela de 390 pixels">
+</p>
+
+</details>
+
+O [registro de acessibilidade](docs/marco-1/acessibilidade.md) documenta dez rotas em cinco larguras, de 320 a 1.440 px. A verificação com leitores de tela e dispositivos físicos está pendente. A futura agenda terá uma rodada própria de testes no cartão GS-06.
+
+<a id="executar-localmente"></a>
+
+<a id="7️⃣-como-executar-com-xampp"></a>
+
+## Como executar com XAMPP
+
+Use Apache com `mod_rewrite`, `AllowOverride` habilitado para [public/.htaccess](public/.htaccess), PHP 7.4 ou superior com `PDO` e `pdo_mysql`, MySQL e um navegador atualizado. Os comandos abaixo consideram o XAMPP em `C:\xampp` e o PowerShell no Windows.
+
+### 1. Obter o código do fork
+
+~~~powershell
+Set-Location C:\xampp\htdocs
+git clone https://github.com/ferreiramateusalencar/projeto-integrador.git
+Set-Location projeto-integrador
 ~~~
 
-### Responsabilidades
+Se você já tem uma cópia, abra a pasta que contém `README.md`, `public` e `database`.
 
-| Camada | Implementação | Responsabilidade |
+### 2. Preparar o banco
+
+1. Inicie **Apache** e **MySQL** no painel do XAMPP.
+2. Em [phpMyAdmin](http://localhost/phpmyadmin/), importe [database/schema.sql](database/schema.sql). O script cria o banco `sistema_escolar` e as tabelas `alunos` e `usuarios`.
+3. Confira os padrões de [config/database.php](config/database.php). Para usar credenciais locais diferentes, copie [config/database.example.php](config/database.example.php) para `config/database.local.php` e edite a cópia. Mantenha-a fora do Git.
+
+<details>
+<summary>Variáveis de ambiente e configurações locais</summary>
+
+| Variável | Padrão local | Finalidade |
 | --- | --- | --- |
-| Entrada | <code>public/index.php</code> | Inicializa a aplicação e despacha a requisição |
-| Definição de rotas | <code>routes/web.php</code> | Centraliza caminhos, métodos e handlers sem duplicidades |
-| Roteamento | <code>core/Router.php</code> | Diferencia caminhos, parâmetros e métodos HTTP |
-| Controller | <code>app/Controllers</code> | Coordena validação, mensagens e fluxo HTTP |
-| Model | <code>app/Models/Aluno.php</code> | Normaliza, valida e executa as operações de dados com PDO |
-| Banco | <code>core/Database.php</code> | Expõe <code>Database::connect()</code> e reutiliza a conexão PDO |
-| View | <code>app/Views</code> | Renderiza somente os dados recebidos |
-| Layout | <code>app/Views/layouts/main.php</code> | Reutiliza navegação, assets e estrutura HTML |
+| <code>DB_HOST</code> | <code>127.0.0.1</code> | Servidor MySQL |
+| <code>DB_PORT</code> | <code>3306</code> | Porta |
+| <code>DB_NAME</code> | <code>sistema_escolar</code> | Banco da aplicação |
+| <code>DB_USER</code> | <code>root</code> | Usuário local |
+| <code>DB_PASS</code> | vazio | Senha local |
+| <code>DB_SSL_CA</code> | vazio | Autoridade certificadora opcional para conexões com TLS |
+| <code>SESSION_SECURE_COOKIE</code> | automático pelo HTTPS do Apache | Use `1` para forçar cookies Secure em ambientes HTTPS |
+| <code>AUTH_IDLE_TIMEOUT</code> | <code>1800</code> | Expiração por inatividade em segundos (mínimo 60) |
 
-As views não executam SQL, e o model não gera HTML. Todas as saídas dinâmicas
-são escapadas com o helper <code>e()</code>.
+Os valores definidos em `config/database.local.php` têm precedência sobre as variáveis de conexão. A aplicação não carrega arquivos `.env` automaticamente.
 
-### Alinhamento prioritário com as Aulas 02 a 07
+</details>
 
-| Aula | Conceito aplicado | Evidência no projeto |
-| --- | --- | --- |
-| Aula 02 — Revisão de Banco de Dados | Banco, tabela, chaves e restrições | <code>database/schema.sql</code> e campos únicos de e-mail/matrícula |
-| Aula 03 — Arquitetura Web e MVC | Separação entre entrada, controle, dados e interface | <code>public/</code>, Controllers, Models e Views |
-| Aula 04 — Implementação MVC | Front Controller como ponto único de entrada | <code>public/index.php</code> |
-| Aula 05 — Rotas e URLs | Rotas centralizadas por caminho e verbo HTTP | <code>routes/web.php</code> e <code>core/Router.php</code> |
-| Aula 06 — Models e Banco | Model obtém a conexão reutilizável | <code>Aluno</code> usa <code>Database::connect()</code> |
-| Aula 07 — CRUD Create e Read | POST para cadastrar e GET para listar | <code>AlunoController::store()</code> e <code>AlunoController::index()</code> |
+### 3. Criar o primeiro administrador
 
-### Relação com as demais aulas da disciplina
+O comando abaixo cria a conta ou redefine o nome, a senha e o perfil da conta com o e-mail indicado. Execute-o somente no primeiro acesso ou para recuperar essa conta. A aplicação não possui senha padrão.
 
-| Aula | Conceito considerado | Aplicação ou delimitação no projeto |
-| --- | --- | --- |
-| Aula 01 — POO com PHP | Classes coesas, encapsulamento e reutilização | Controllers herdam de <code>Controller</code>; Router, Database e Model têm responsabilidades próprias |
-| Aula 08 — CRUD Update e Delete | Atualização, exclusão segura e confirmação | Model, Controller, Views e rotas implementam edição e exclusão de alunos |
-| Aula 09 — Requisições e Respostas HTTP | GET para consulta, POST para escrita e validação no servidor | Rotas distinguem os verbos; Create, Update e Delete usam POST, CSRF, PRG e mensagens amigáveis |
-| Aula 10 — Boas Práticas e Segurança | Responsabilidade única, prepared statements, escape e erros seguros | SQL fica no Model, <code>e()</code> protege a saída e detalhes técnicos vão para o log |
-| Aula 11 — Sessões e Cookies | Estado da navegação e encerramento correto da sessão | Sessão inicia antes da saída, armazena mensagens flash e é regenerada no login e periodicamente |
-| Aula 12 — Autenticação e Autorização | Identidade e permissões são responsabilidades diferentes | Login consulta usuários no MySQL, verifica senha com hash e aplica permissões por perfil |
-| Aula 13 — Validação, Erros e Upload | Validação obrigatória no servidor e tratamento de exceções | Cadastro valida campos e trata falhas; upload permanece fora do escopo atual |
-| Aula 14 — Deploy e Publicação | Separação de ambientes, credenciais e configuração de URLs | Banco aceita variáveis de ambiente e o guia descreve a execução local; deploy no InfinityFree usa pacote de arquivos, configuração privada e importação pelo phpMyAdmin |
+~~~powershell
+$env:APP_ADMIN_NAME = "Administrador"
+$env:APP_ADMIN_EMAIL = "admin@escola.test"
+$adminSecret = Read-Host "Senha inicial (mínimo de 8 caracteres)" -AsSecureString
+$env:APP_ADMIN_PASSWORD = [System.Net.NetworkCredential]::new("", $adminSecret).Password
+try {
+    & "C:\xampp\php\php.exe" database/create_admin.php
+} finally {
+    Remove-Item Env:APP_ADMIN_PASSWORD
+    Remove-Variable adminSecret
+}
+~~~
 
-A organização sugerida nas aulas concentra a classe de conexão em
-<code>app/Config/Database.php</code>. Este projeto preserva a estrutura
-equivalente que já estava funcional: <code>config/database.php</code> reúne
-os padrões, o ambiente e a configuração privada, enquanto <code>core/Database.php</code>
-centraliza a criação e a reutilização do PDO. As responsabilidades são as
-mesmas, mas ficam separadas entre configuração e infraestrutura.
+### 4. Conferir a aplicação
 
----
+Abra [a aplicação local](http://localhost/projeto-integrador/public/) e entre com o e-mail e a senha definidos acima. Se o Apache devolver erro 404 em uma rota interna, confira `mod_rewrite` e `AllowOverride` e reinicie o serviço.
 
-## 3️⃣ Gerenciamento de Alunos
+1. No painel, abra **Alunos** e cadastre um registro fictício em **Novo aluno**.
+2. Pesquise pelo nome ou pela matrícula. Limpe a busca e tente um termo sem resultado.
+3. Edite a turma e recarregue a página para conferir a alteração.
+4. Tente repetir o e-mail ou a matrícula em um novo cadastro. Confira a mensagem e os dados preservados.
+5. Abra **Excluir**, cancele e verifique se o registro permanece. Depois confirme a exclusão do registro de teste.
 
-### Campos persistidos
+## Arquitetura da aplicação
 
-| Campo | Tipo no MySQL | Regra |
-| --- | --- | --- |
-| <code>id</code> | <code>INT UNSIGNED</code> | Chave primária com incremento automático |
-| <code>nome</code> | <code>VARCHAR(120)</code> | Obrigatório |
-| <code>email</code> | <code>VARCHAR(150)</code> | Obrigatório e único |
-| <code>matricula</code> | <code>VARCHAR(30)</code> | Obrigatória e única |
-| <code>turma</code> | <code>VARCHAR(50)</code> | Obrigatória |
-| <code>criado_em</code> | <code>TIMESTAMP</code> | Preenchido automaticamente |
+O [ponto de entrada](public/index.php) carrega as [rotas](routes/web.php). O [roteador](core/Router.php) seleciona o controlador pelo caminho e pelo método HTTP. A aplicação segue o padrão MVC em PHP sem framework.
 
-### Fluxo do cadastro
+| Componente | Responsabilidade |
+| --- | --- |
+| [Controladores](app/Controllers) | Receber a requisição, coordenar permissões e validação, responder ou redirecionar. |
+| [Modelos](app/Models) | Normalizar e validar dados, verificar duplicidades e acessar o MySQL por meio do [PDO](core/Database.php). |
+| [Telas](app/Views) | Gerar o HTML a partir dos dados do controlador e reutilizar o [layout](app/Views/layouts/main.php). |
+| [Autenticação](core/Auth.php) | Controlar sessão e permissões. A expiração padrão por inatividade é de 30 minutos. |
 
-1. O usuário acessa <code>GET /alunos/criar</code>.
-2. O formulário envia os dados para <code>POST /alunos/salvar</code>.
-3. O model normaliza e valida nome, e-mail, matrícula e turma; o controller
-   coordena o fluxo.
-4. O model verifica duplicidades com prepared statements.
-5. O aluno é inserido no MySQL.
-6. A aplicação responde com redirecionamento 303 para <code>/alunos</code>.
-7. A listagem consulta novamente o banco e exibe a mensagem de sucesso.
-
-Quando ocorre um erro, os valores válidos permanecem preenchidos e cada
-mensagem aparece próxima ao campo correspondente. Falhas inesperadas recebem
-uma mensagem genérica; detalhes técnicos ficam somente no log do PHP.
-
-### Fluxo da edição
-
-1. O usuário escolhe **Editar** na listagem e acessa
-   <code>GET /alunos/{id}/editar</code>.
-2. O formulário é preenchido com os dados atuais e envia
-   <code>POST /alunos/{id}/atualizar</code>.
-3. O model valida os campos e verifica duplicidades, desconsiderando o próprio
-   registro.
-4. A atualização usa prepared statement e responde com redirecionamento 303,
-   mesmo quando os valores enviados não foram alterados.
-5. A listagem apresenta a mensagem de sucesso ou o formulário apresenta os
-   erros com os valores preservados.
-
-### Fluxo da exclusão
-
-1. O usuário escolhe **Excluir** e acessa uma página de confirmação por GET.
-2. A confirmação mostra os dados do aluno sem executar qualquer exclusão.
-3. Somente o formulário <code>POST /alunos/{id}/excluir</code>, protegido por
-   token CSRF, solicita a remoção ao model.
-4. A aplicação redireciona para a listagem e exibe uma mensagem de sucesso ou
-   erro.
-
----
-
-## 4️⃣ Rotas Disponíveis
+<details>
+<summary>Consultar as 19 rotas existentes</summary>
 
 | Método | Caminho | Finalidade |
 | --- | --- | --- |
@@ -311,376 +199,68 @@ uma mensagem genérica; detalhes técnicos ficam somente no log do PHP.
 | <code>GET</code> | <code>/usuarios/criar</code> | Cadastro de usuário (administrador) |
 | <code>POST</code> | <code>/usuarios/salvar</code> | Persistência de usuário com hash e CSRF |
 
-Rotas não cadastradas respondem com **404**. Métodos incompatíveis respondem
-com **405** e informam os métodos permitidos. Erros internos não previstos
-respondem com uma página **500** genérica.
+</details>
 
----
+O banco exige matrícula e e-mail únicos para cada aluno. As operações de escrita usam tokens CSRF. Após o envio bem-sucedido, o redirecionamento permite atualizar a listagem sem repetir o formulário. A confirmação de exclusão exibe o registro antes de removê-lo.
 
-## 5️⃣ Banco de Dados e PDO
+## Testes e publicação
 
-O script versionado em
-[<code>database/schema.sql</code>](database/schema.sql) cria o banco
-<code>sistema_escolar</code> e as tabelas <code>alunos</code> e <code>usuarios</code> sem apagar bancos,
-tabelas ou registros existentes.
-
-Trecho da tabela principal (o arquivo completo também cria `usuarios`):
-
-~~~sql
-CREATE DATABASE IF NOT EXISTS sistema_escolar
-    CHARACTER SET utf8mb4
-    COLLATE utf8mb4_unicode_ci;
-
-USE sistema_escolar;
-
-CREATE TABLE IF NOT EXISTS alunos (
-    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    nome VARCHAR(120) NOT NULL,
-    email VARCHAR(150) NOT NULL UNIQUE,
-    matricula VARCHAR(30) NOT NULL UNIQUE,
-    turma VARCHAR(50) NOT NULL,
-    criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-~~~
-
-### Configuração da conexão
-
-O arquivo [<code>config/database.php</code>](config/database.php) lê:
-
-| Variável | Padrão local | Finalidade |
-| --- | --- | --- |
-| <code>DB_HOST</code> | <code>127.0.0.1</code> | Servidor MySQL |
-| <code>DB_PORT</code> | <code>3306</code> | Porta |
-| <code>DB_NAME</code> | <code>sistema_escolar</code> | Banco da aplicação |
-| <code>DB_USER</code> | <code>root</code> | Usuário local |
-| <code>DB_PASS</code> | vazio | Senha local |
-| <code>DB_SSL_CA</code> | vazio | CA opcional para bancos externos com TLS; vazio no MySQL do InfinityFree |
-| <code>SESSION_SECURE_COOKIE</code> | automático pelo HTTPS do Apache | Use `1` para forçar cookies Secure em ambientes HTTPS |
-| <code>AUTH_IDLE_TIMEOUT</code> | <code>1800</code> | Expiração por inatividade em segundos (mínimo 60) |
-
-A classe <code>core/Database.php</code> fornece
-<code>Database::connect()</code>. O método mantém a conexão em uma propriedade
-estática e devolve a mesma instância PDO durante a requisição. A conexão
-utiliza:
-
-- <code>utf8mb4</code>;
-- <code>PDO::ERRMODE_EXCEPTION</code>;
-- <code>PDO::FETCH_ASSOC</code>;
-- <code>PDO::ATTR_EMULATE_PREPARES = false</code>;
-- uma única conexão reutilizada durante cada requisição.
-
-O projeto não carrega `.env` automaticamente. No XAMPP, os padrões continuam
-funcionando e as variáveis de ambiente são opcionais. Na hospedagem,
-`config/database.local.php` sobrescreve os valores de conexão (inclusive
-`ssl_ca` vazio). Use [config/database.example.php](config/database.example.php)
-como modelo; o arquivo com senhas e os pacotes gerados são ignorados pelo Git.
-
----
-
-## 6️⃣ Resultados e Validações
-
-A revisão atual cobre MVC, rotas, autenticação, autorização, formulários, models,
-views, assets, schema e configuração de deploy. Para repetir as verificações:
+Na raiz do projeto, com PHP, Git e Node.js no `PATH`, execute as verificações locais no PowerShell.
 
 ~~~powershell
-rg --files -g "*.php" | ForEach-Object { php -l $_ }
+git ls-files -- "*.php" | ForEach-Object { php -l $_ }
 node --check public/js/app.js
 php tests/smoke.php
 php tests/configuration.php
 php tests/export_admin.php
-powershell -ExecutionPolicy Bypass -File tests/package-infinityfree.ps1
 git diff --check
 ~~~
 
-Os testes locais cobrem rotas, permissões, CSRF, configuração do banco, geração
-do SQL do administrador e montagem do pacote. Não acessam bancos reais.
-A validação final deve incluir importação no phpMyAdmin, login, CRUD e bloqueio
-de `/private/` na hospedagem. Não houve publicação ou transferência de dados
-para o InfinityFree durante esta adaptação.
+Os testes automatizados cobrem rotas, permissões, configuração e geração do SQL do administrador. Para validar a persistência, repita o roteiro de cadastro com MySQL ativo. A geração do pacote tem um [teste próprio](tests/package-infinityfree.ps1).
 
-### Tratamentos implementados
+Para hospedar a versão atual, consulte o [guia do InfinityFree](docs/INFINITYFREE.md) e o [script de empacotamento](deploy/package-infinityfree.ps1). Mantenha credenciais, arquivos de configuração privados, dados pessoais e pacotes gerados fora do repositório.
 
-- campos obrigatórios ausentes;
-- e-mail inválido;
-- e-mail duplicado;
-- matrícula duplicada;
-- identificador inválido ou registro inexistente;
-- falha de conexão com o banco;
-- erro inesperado durante cadastro, atualização ou exclusão;
-- atualização sem alteração dos valores;
-- exclusão somente após confirmação por POST;
-- requisição de escrita sem token CSRF válido;
-- listagem vazia;
-- rota inexistente;
-- método HTTP não permitido.
+## Equipe
 
----
+<table align="center">
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://github.com/ferreiramateusalencar">
+        <img src="https://avatars.githubusercontent.com/u/86336670?v=4" width="110px" alt="Perfil de Mateus Alencar Ferreira no GitHub"/>
+      </a>
+      <br/>
+      <strong>Mateus Alencar Ferreira</strong>
+      <br/>
+      <a href="https://github.com/ferreiramateusalencar">@ferreiramateusalencar</a>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://github.com/isa-csilva">
+        <img src="https://github.com/isa-csilva.png?size=160" width="110px" alt="Perfil de Isabelly Costa no GitHub"/>
+      </a>
+      <br/>
+      <strong>Isabelly Costa</strong>
+      <br/>
+      <a href="https://github.com/isa-csilva">@isa-csilva</a>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://github.com/barbaracristinavieiradasilva-cpu">
+        <img src="https://github.com/barbaracristinavieiradasilva-cpu.png?size=160" width="110px" alt="Perfil de Bárbara Silva no GitHub"/>
+      </a>
+      <br/>
+      <strong>Bárbara Silva</strong>
+      <br/>
+      <a href="https://github.com/barbaracristinavieiradasilva-cpu">@barbaracristinavieiradasilva-cpu</a>
+    </td>
+  </tr>
+</table>
 
-## 7️⃣ Como Executar com XAMPP
+**Universidade Federal do Vale do São Francisco (UNIVASF)**<br>
+Curso de Análise e Desenvolvimento de Sistemas Web · Projeto e Implementação de Sistemas para Web 3 · Juazeiro, BA
 
-### Pré-requisitos
+## Repositórios e histórico
 
-- XAMPP com Apache, PHP 7.4 ou superior e MySQL;
-- extensões PHP <code>PDO</code> e <code>pdo_mysql</code>;
-- módulo Apache <code>mod_rewrite</code>;
-- permissão <code>AllowOverride</code> para o arquivo
-  <code>public/.htaccess</code>;
-- navegador web atualizado.
-
-### Instalação
-
-1. Coloque ou clone o projeto em:
-
-   ~~~text
-   C:\xampp\htdocs\projeto-integrador
-   ~~~
-
-2. Inicie **Apache** e **MySQL** no painel do XAMPP.
-3. Acesse o phpMyAdmin em
-   [http://localhost/phpmyadmin/](http://localhost/phpmyadmin/).
-4. Importe [<code>database/schema.sql</code>](database/schema.sql).
-5. Confira as variáveis do banco ou mantenha os padrões locais.
-6. Crie o administrador inicial conforme a seção abaixo.
-7. Abra:
-
-   [http://localhost/projeto-integrador/public/](http://localhost/projeto-integrador/public/)
-
-Também é possível clonar pela linha de comando:
-
-~~~powershell
-Set-Location C:\xampp\htdocs
-git clone https://github.com/isa-csilva/projeto-integrador.git
-Set-Location projeto-integrador
-git switch master
-~~~
-
-### Primeiro administrador e perfis
-
-No PowerShell, na raiz do projeto, usando o PHP do XAMPP no PATH:
-
-~~~powershell
-$env:APP_ADMIN_NAME = "Administrador"
-$env:APP_ADMIN_EMAIL = "admin@escola.test"
-$adminSecret = Read-Host "Senha inicial (mínimo 8 caracteres)" -AsSecureString
-$env:APP_ADMIN_PASSWORD = [System.Net.NetworkCredential]::new("", $adminSecret).Password
-try { php database/create_admin.php } finally { Remove-Item Env:APP_ADMIN_PASSWORD }
-~~~
-
-O script cria o usuário ou redefine nome, senha e perfil do e-mail informado
-para administrador ativo. Execute apenas para a criação ou recuperação
-intencional da conta; não o configure para rodar a cada deploy. Não existe senha
-padrão. Depois, entre em `/login`.
-
-| Perfil | Consultar alunos | Cadastrar, editar e excluir alunos | Listar e cadastrar usuários |
-| --- | --- | --- | --- |
-| Administrador | Sim | Sim | Sim |
-| Secretaria | Sim | Sim | Não |
-| Consulta | Sim | Não | Não |
-
-As permissões são verificadas no servidor. A sessão expira após 30 minutos de
-inatividade por padrão; login regenera seu identificador e o token CSRF.
-
-### Demonstração do CRUD completo
-
-1. Faça login como administrador ou secretaria e acesse <code>/alunos</code>.
-2. Clique em **Novo aluno**.
-3. Informe nome, e-mail, matrícula e turma inéditos.
-4. Envie o formulário e confirme a mensagem de sucesso.
-5. Atualize a página e confirme que o registro continua listado.
-6. Repita o e-mail com outra matrícula e confira a validação.
-7. Repita a matrícula com outro e-mail e confira a validação.
-8. Clique em **Editar**, altere um campo e confirme a mensagem de sucesso.
-9. Atualize a página e confira se a alteração permaneceu no banco.
-10. Clique em **Excluir**, cancele uma vez e confirme que o registro permanece.
-11. Abra novamente a confirmação, conclua a exclusão e confira a mensagem de
-    sucesso e a remoção da listagem.
-
-Se uma rota interna retornar 404 do próprio Apache, verifique
-<code>mod_rewrite</code>, <code>AllowOverride</code> e reinicie o serviço.
-
----
-
-## ☁️ Hospedagem no InfinityFree
-
-A aplicação agora está preparada para PHP + MySQL no InfinityFree, preservando
-o XAMPP. O pacote coloca o front controller e os assets na raiz do site e
-protege os arquivos internos em `private/`. As credenciais ficam em um arquivo
-PHP fora do Git.
-
-**[Passo a passo de publicação e migração](docs/INFINITYFREE.md)**
-
-Gere os arquivos de upload no PowerShell, na raiz do projeto:
-
-~~~powershell
-powershell -ExecutionPolicy Bypass -File deploy/package-infinityfree.ps1
-~~~
-
-O comando informa uma nova pasta em `dist/` e um ZIP com os arquivos de
-`htdocs`. Crie o banco no painel, importe `database/schema-hosted.sql` pelo
-phpMyAdmin, configure o arquivo privado e envie o conteúdo de `htdocs`.
-O guia explica também como gerar o administrador sem conexão remota e como
-preservar dados de uma instalação anterior. O pacote não inclui senhas reais.
-
-O [MySQL gratuito só aceita acesso pela hospedagem ou pelo phpMyAdmin](https://forum.infinityfree.com/t/connecting-to-mysql-from-an-external-application/49339).
-Por isso, a instalação hospedada não usa `create_admin.php` conectado diretamente
-do seu computador. O HTTPS do site deve estar ativo antes do primeiro login.
-
----
-
-## 8️⃣ Estrutura do Projeto
-
-~~~text
-projeto-integrador/
-├── app/
-│   ├── Controllers/
-│   │   ├── AlunoController.php
-│   │   ├── AuthController.php
-│   │   ├── DashboardController.php
-│   │   ├── ErrorController.php
-│   │   ├── HomeController.php
-│   │   ├── ModuloController.php
-│   │   └── UsuarioController.php
-│   ├── Models/
-│   │   ├── Aluno.php
-│   │   └── Usuario.php
-│   └── Views/
-│       ├── alunos/
-│       ├── auth/
-│       ├── dashboard/
-│       ├── errors/
-│       ├── home/
-│       ├── layouts/
-│       ├── modulos/
-│       └── usuarios/
-├── config/
-│   ├── database.php
-│   └── database.example.php
-├── core/
-│   ├── Auth.php
-│   ├── Controller.php
-│   ├── Database.php
-│   ├── Router.php
-│   └── helpers.php
-├── database/
-│   ├── create_admin.php
-│   ├── export_admin.php
-│   ├── migrate.php
-│   ├── schema-hosted.sql
-│   └── schema.sql
-├── deploy/
-│   ├── infinityfree/
-│   └── package-infinityfree.ps1
-├── docs/
-│   └── INFINITYFREE.md
-├── tests/
-│   ├── configuration.php
-│   ├── export_admin.php
-│   ├── package-infinityfree.ps1
-│   └── smoke.php
-├── routes/
-│   └── web.php
-├── public/
-│   ├── css/
-│   ├── js/
-│   ├── .htaccess
-│   └── index.php
-├── .gitattributes
-├── .gitignore
-├── CODE_OF_CONDUCT.md
-├── CONTRIBUTING.md
-├── LICENSE
-└── README.md
-~~~
-
----
-
-## 9️⃣ Decisões Técnicas e Limitações
-
-### Decisões técnicas
-
-- **MVC sem framework:** mantém a arquitetura visível e adequada ao contexto
-  acadêmico.
-- **Prepared statements reais:** evita a concatenação de dados do formulário
-  no SQL.
-- **Conexão centralizada:** reutiliza uma instância PDO durante a requisição.
-- **Post/Redirect/Get:** impede o reenvio acidental após cadastro, edição ou
-  exclusão.
-- **Confirmação antes da exclusão:** uma página GET informa qual registro será
-  removido, enquanto somente o formulário POST executa a operação.
-- **Proteção CSRF:** tokens de sessão são obrigatórios nas operações de escrita
-  do módulo de alunos.
-- **Restrições únicas no MySQL:** protegem e-mail e matrícula mesmo em
-  requisições concorrentes.
-- **Escape na saída:** reduz o risco de XSS nas views.
-- **Erros genéricos:** detalhes do banco não aparecem na interface.
-
-### Limitações atuais
-
-- não há recuperação de senha por e-mail nem limitação de tentativas de login;
-- alterações de perfil/inativação feitas diretamente no banco só afetam novos logins;
-- usuários têm cadastro e listagem, sem edição/exclusão pela interface;
-- upload de fotos e documentos ainda não foi implementado;
-- os demais módulos possuem somente a estrutura inicial;
-- a validação final de persistência e hospedagem exige MySQL e acesso ao provedor.
-
-### Próximas etapas
-
-- adicionar limitação de tentativas de login e recuperação de senha;
-- revalidar usuários ativos e permissões durante sessões existentes;
-- desenvolver os CRUDs dos demais módulos;
-- criar DER/MER e ampliar os relacionamentos do banco;
-- ampliar testes de integração com MySQL.
-
----
-
-## 🔐 Segurança
-
-- Nunca versione senhas reais ou dados pessoais.
-- Não adicione arquivos <code>.env</code>, logs ou uploads ao Git.
-- Use credenciais próprias para cada ambiente.
-- Preserve a validação CSRF em todo novo formulário que altere dados.
-- Mantenha <code>display_errors</code> desabilitado em produção.
-- Consulte os detalhes técnicos somente nos logs do PHP.
-
----
-
-## 🤝 Contribuição e Comunidade
-
-Antes de enviar mudanças, consulte o [guia de contribuição](CONTRIBUTING.md) e
-o [Código de Conduta](CODE_OF_CONDUCT.md). O código e a documentação autoral do
-projeto são disponibilizados sob a [Licença MIT](LICENSE); marcas, avatares,
-materiais da disciplina e outros conteúdos de terceiros permanecem sujeitos
-aos direitos de seus respectivos titulares.
-
----
-
-### 🎥 Demonstração em Vídeo
-
-<p align="center">
-  <a href="https://youtu.be/GY3UYjGNB1c" target="_blank"> Link no Youtube   
-  </a>
-</p>
-
-
-https://github.com/user-attachments/assets/529c8bc1-76a2-49f2-a2d7-05eb6823e6c0
-
-
----
-
-
-
-
-
-
-## 🔗 Repositório
-
-- **GitHub:** [isa-csilva/projeto-integrador](https://github.com/isa-csilva/projeto-integrador)
-- **Branch principal:** <code>master</code>
-- **Licença:** [MIT](LICENSE)
-- **Tecnologias obrigatórias:** PHP, MVC, MySQL, PDO, Git/GitHub e XAMPP
-
-<p align="center">
-  <strong>Projeto desenvolvido para a disciplina de Projeto e Implementação de Sistemas para Web II</strong>
-</p>
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&amp;color=0f766e&amp;height=120&amp;section=footer" alt="Rodapé decorativo"/>
+- [Fork de trabalho de Mateus](https://github.com/ferreiramateusalencar/projeto-integrador) · branch `master`.
+- [Repositório original da equipe](https://github.com/isa-csilva/projeto-integrador).
+- [Documentação técnica anterior](https://github.com/ferreiramateusalencar/projeto-integrador/blob/fe9c4b7a9fa785d51de88cba8b8fe5320229b634/README.md) · entregas de Web II, modelo de dados, decisões técnicas e limitações da versão escolar.
+- [Demonstração em vídeo da versão escolar](https://youtu.be/GY3UYjGNB1c) · [vídeo anexado ao GitHub](https://github.com/user-attachments/assets/529c8bc1-76a2-49f2-a2d7-05eb6823e6c0).
+- [Guia de contribuição](CONTRIBUTING.md) · [Código de Conduta](CODE_OF_CONDUCT.md) · [Licença MIT](LICENSE).
